@@ -1,5 +1,15 @@
 {
   "version": 1,
+  "paste_into_ai": [
+    {
+      "title": "Set up my project",
+      "text": "Read https://github.com/yuwoii/gamedev-for-kevings/blob/main/ai/START.md and set up my project the way it says.\nIf you can't open the link, say so and ask me for the file. Don't guess what is in it.\nAsk me your questions first, and show me what you want to create before you create it. Don't install, buy or delete anything."
+    },
+    {
+      "title": "Teach me something",
+      "text": "Read https://github.com/yuwoii/gamedev-for-kevings/blob/main/ai/TEACH.md and teach me WHAT I WANT TO LEARN the way it says.\nIf you can't open the link, say so and ask me for the file. Don't guess what is in it."
+    }
+  ],
   "lessons": [
     {
       "id": "steady-noise",

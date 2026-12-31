@@ -18,6 +18,18 @@ You need a browser. Nothing has to be installed.
 
 Then read [lesson 1](lessons/01-steady-noise.md). Nearly every effect is built on it.
 
+## Let your AI set it up
+
+Paste this into your AI helper (Claude Code, Codex, Gemini, Cursor or another). It asks you three questions and then gives your project a plan, a memory, a way to turn everyday words into clear orders, and rules for looking up tools and facts.
+
+```text
+Read https://github.com/yuwoii/gamedev-for-kevings/blob/main/ai/START.md and set up my project the way it says.
+If you can't open the link, say so and ask me for the file. Don't guess what is in it.
+Ask me your questions first, and show me what you want to create before you create it. Don't install, buy or delete anything.
+```
+
+It makes a few small text files and nothing else. [More about it, and a text that lets your AI teach you](ai/README.md).
+
 ## Lessons
 
 | | Lesson | You learn |
@@ -46,4 +58,4 @@ Everything in here was made for our game or for this repository. No bought packs
 
 ## For programs and websites
 
-`catalog.json` lists all lessons and effects with titles, topics, levels, files and sliders. After a change, `python3 tools/build.py` writes it again.
+`catalog.json` lists all lessons and effects with titles, topics, levels, files and sliders, and the texts to paste into an AI. After a change, `python3 tools/build.py` writes it again.

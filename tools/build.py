@@ -1,7 +1,8 @@
 """Puts everything together: python3 tools/build.py. Run it after each change of an effect or a lesson.
 
 It writes catalog.json (the list of all lessons and effects, for websites and programs), viewer/data.js (the same with the shaders in it, for the viewer)
-and effects/<name>/unreal.txt (the shader, ready to paste into a Custom node). It stops if something does not fit together.
+effects/<name>/unreal.txt (the shader, ready to paste into a Custom node)
+and ai/ONE-FILE.md (ai/START.md with all its templates, for an AI that can't open links). It stops if something does not fit together.
 With --compile each Unreal text also goes through a real HLSL compiler (pip install slangpy)."""
 import json
 import pathlib
@@ -55,10 +56,17 @@ def main():
         lessons.append({'id': path.stem[3:], 'order': int(path.name[:2]), **front(path), 'file': name, 'effects': [e['id'] for e in effects if e['lesson'] == name]})
         for link in re.findall(r'\]\((?!https?:|#)([^)#]+)', path.read_text(encoding='utf-8')):
             assert (path.parent / link).exists(), f'{path}: dead link {link}'
+    paste = [{'title': t, 'text': x.strip()} for t, x in re.findall(r'## \d+\. (.+?)\n.*?```text\n(.*?)```', (ROOT / 'ai/README.md').read_text(encoding='utf-8'), re.S)]
+    assert len(paste) == 2 and paste[0]['text'] in (ROOT / 'README.md').read_text(encoding='utf-8'), 'README.md and ai/README.md hold different texts to paste'
+    start = (ROOT / 'ai/START.md').read_text(encoding='utf-8')
+    names = re.findall(r'`(ai/files/[^`]+)`', start)
+    assert sorted(names) == sorted(str(p.relative_to(ROOT).as_posix()) for p in ROOT.glob('ai/files/**/*.md')), 'ai/START.md does not name every file in ai/files'
+    blocks = ''.join(f'\n## The file {n}\n\n````text\n{(ROOT / n).read_text(encoding="utf-8").strip()}\n````\n' for n in names)
+    (ROOT / 'ai/ONE-FILE.md').write_text(f'<!-- Written by tools/build.py from ai/START.md and ai/files. Change those instead. -->\n{start.strip()}\n\n# The files\n\nYou have them all here. Nothing has to be opened.\n{blocks}', encoding='utf-8')
     order = {l['file']: l['order'] for l in lessons}
     effects.sort(key=lambda e: order[e['lesson']])
     full.sort(key=lambda e: order[e['lesson']])
-    (ROOT / 'catalog.json').write_text(json.dumps({'version': 1, 'lessons': lessons, 'effects': effects}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    (ROOT / 'catalog.json').write_text(json.dumps({'version': 1, 'paste_into_ai': paste, 'lessons': lessons, 'effects': effects}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     (ROOT / 'viewer' / 'data.js').write_text('// Written by tools/build.py. Change the files in effects/ instead.\nwindow.CATALOG = ' + json.dumps({'effects': full}, ensure_ascii=False) + '\n', encoding='utf-8')
     print(len(lessons), 'lessons and', len(effects), 'effects')
     if '--compile' in sys.argv:
