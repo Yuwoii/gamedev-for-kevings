@@ -1,14 +1,26 @@
 # gamedev-for-kevings
 
-**Game making for beginners: effects, Blender, characters and AI helpers.**
+**Give this to your AI, and it finds the best free help for the game you want to make.**
 
-We are making a martial arts game about a snake, with a lot of help from AI tools. We got many things wrong before we got them right. This is what we would have liked to know on the first day.
+There are already very good free repositories for nearly everything in game making. The hard part is finding the right one, checking it, and keeping your work in order. The text below teaches your AI to do that.
 
-Every lesson is short and has the same four parts: what it should look like, the mistake we made, what fixed it, and how you try it yourself. Every effect has a button that shows you the mistake.
+We are making a martial arts game about a snake, with a lot of help from AI tools. This is how we work, with a few lessons from our own mistakes.
+
+## Let your AI set it up
+
+Paste this into your AI helper (Claude Code, Codex, Gemini, Cursor or another). It asks you three questions, searches for the best free repositories and tools for your project, checks licence, age and safety, and tells you which one it would take. Then it gives your project one plan, one memory and a way to turn everyday words into clear orders.
+
+```text
+Read https://github.com/yuwoii/gamedev-for-kevings/blob/main/ai/START.md and set up my project the way it says.
+If you can't open the link, say so and ask me for the file. Don't guess what is in it.
+Ask me your questions first, and show me what you want to create before you create it. Don't install, buy or delete anything.
+```
+
+It makes a few small text files and nothing else. [More about it, and a text that lets your AI teach you](ai/README.md). If you'd rather look yourself: [free sources we looked at](ai/SOURCES.md).
 
 ![A bolt of lightning](effects/lightning/right.gif)
 
-## Start here
+## Try our effects
 
 You need a browser. Nothing has to be installed.
 
@@ -18,19 +30,9 @@ You need a browser. Nothing has to be installed.
 
 Then read [lesson 1](lessons/01-steady-noise.md). Nearly every effect is built on it.
 
-## Let your AI set it up
+## A few lessons of our own
 
-Paste this into your AI helper (Claude Code, Codex, Gemini, Cursor or another). It asks you three questions and then gives your project a plan, a memory, a way to turn everyday words into clear orders, and rules for looking up tools and facts.
-
-```text
-Read https://github.com/yuwoii/gamedev-for-kevings/blob/main/ai/START.md and set up my project the way it says.
-If you can't open the link, say so and ask me for the file. Don't guess what is in it.
-Ask me your questions first, and show me what you want to create before you create it. Don't install, buy or delete anything.
-```
-
-It makes a few small text files and nothing else. [More about it, and a text that lets your AI teach you](ai/README.md).
-
-## Lessons
+Each has the same four parts: what it should look like, the mistake we made, what fixed it, and how you try it yourself.
 
 | | Lesson | You learn |
 |---|---|---|
@@ -40,8 +42,6 @@ It makes a few small text files and nothing else. [More about it, and a text tha
 | **Blender** | [4. Rocks, not potatoes](lessons/04-rocks.md) | making models with a short script |
 | **AI helpers** | [5. Tell an AI what you want to see](lessons/05-brief-for-an-ai.md) | getting a good first version instead of ten bad ones |
 | **Characters** | [6. Check a character before you rig it](lessons/06-check-before-rigging.md) | finding the faults while they are cheap |
-
-What comes next is in [OUTLINE.md](OUTLINE.md).
 
 ## Use an effect in your engine
 

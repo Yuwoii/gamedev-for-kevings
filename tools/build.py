@@ -2,7 +2,7 @@
 
 It writes catalog.json (the list of all lessons and effects, for websites and programs), viewer/data.js (the same with the shaders in it, for the viewer)
 effects/<name>/unreal.txt (the shader, ready to paste into a Custom node)
-and ai/ONE-FILE.md (ai/START.md with all its templates, for an AI that can't open links). It stops if something does not fit together.
+and ai/ONE-FILE.md (ai/START.md with all its templates and ai/SOURCES.md, for an AI that can't open links). It stops if something does not fit together.
 With --compile each Unreal text also goes through a real HLSL compiler (pip install slangpy)."""
 import json
 import pathlib
@@ -62,7 +62,7 @@ def main():
     names = re.findall(r'`(ai/files/[^`]+)`', start)
     assert sorted(names) == sorted(str(p.relative_to(ROOT).as_posix()) for p in ROOT.glob('ai/files/**/*.md')), 'ai/START.md does not name every file in ai/files'
     blocks = ''.join(f'\n## The file {n}\n\n````text\n{(ROOT / n).read_text(encoding="utf-8").strip()}\n````\n' for n in names)
-    (ROOT / 'ai/ONE-FILE.md').write_text(f'<!-- Written by tools/build.py from ai/START.md and ai/files. Change those instead. -->\n{start.strip()}\n\n# The files\n\nYou have them all here. Nothing has to be opened.\n{blocks}', encoding='utf-8')
+    (ROOT / 'ai/ONE-FILE.md').write_text(f'<!-- Written by tools/build.py from ai/START.md and ai/files. Change those instead. -->\n{start.strip()}\n\n# The files\n\nYou have them all here. Nothing has to be opened.\n{blocks}\n{(ROOT / "ai/SOURCES.md").read_text(encoding="utf-8").strip()}\n', encoding='utf-8')
     order = {l['file']: l['order'] for l in lessons}
     effects.sort(key=lambda e: order[e['lesson']])
     full.sort(key=lambda e: order[e['lesson']])
