@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effect viewer</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#14161a;color:#e8e3d8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 300px}
+nav,header{grid-column:1/-1}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+h1{font-size:22px;margin:0}p{margin:4px 0}
+button,select{font:inherit;color:inherit;background:#252a32;border:1px solid #3b424d;border-radius:6px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#e0b565;color:#17130a;border-color:#e0b565}
+canvas{width:100%;aspect-ratio:16/9;border-radius:8px;display:block;background:#000}
+label{display:block;margin:10px 0}label small{display:block;color:#a9a599}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#error{white-space:pre-wrap;color:#ff9d8a}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<header><h1 id="title"></h1><p id="summary"></p></header>
+<nav id="list"></nav>
+<section>
+<canvas id="view" width="1280" height="720"></canvas>
+<div class="row">
+<button id="wrong" aria-pressed="false">Show the mistake</button>
+<button id="stop" aria-pressed="false">Pause</button>
+<label style="margin:0">Speed <select id="speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+<button id="dark" aria-pressed="false">Bright day</button>
+<button id="copy">Copy shader</button>
+<button id="unreal">Copy for Unreal</button>
+</div>
+<p id="error"></p>
+</section>
+<aside id="knobs"></aside>
+</main>
+<script src="data.js"></script>
+<script src="viewer.js"></script>
+</html>

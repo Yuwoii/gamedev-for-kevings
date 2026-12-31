@@ -1,0 +1,49 @@
+{
+  "id": "air-ripple",
+  "title": "Ripple in the air",
+  "kind": "post-process",
+  "summary": "One sharp ring that bends the picture. For heavy blows only.",
+  "lesson": "lessons/02-air-ripple.md",
+  "seconds": 1.6,
+  "still": 0.16,
+  "params": [
+    {
+      "name": "Strength",
+      "min": 0,
+      "max": 5,
+      "default": 1.7,
+      "does": "How far the picture is pushed"
+    },
+    {
+      "name": "Reach",
+      "min": 0.2,
+      "max": 1.2,
+      "default": 0.75,
+      "does": "How far the ring runs, in heights of the picture"
+    },
+    {
+      "name": "Life",
+      "min": 0.2,
+      "max": 1.2,
+      "default": 0.45,
+      "does": "Seconds until it is gone"
+    },
+    {
+      "name": "Split",
+      "min": 0,
+      "max": 0.5,
+      "default": 0.16,
+      "does": "How far red and blue come apart at the crest"
+    },
+    {
+      "name": "Mistake",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 1,
+      "does": "A perfect circle with strong rainbow edges: a soap bubble"
+    }
+  ],
+  "origin": "Our own shader, used in our game for heavy attacks. Shortened for this repository.",
+  "day": 1
+}

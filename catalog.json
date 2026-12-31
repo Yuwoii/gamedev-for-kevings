@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "steady-noise",
+      "order": 1,
+      "title": "Noise that does not fall into tiles",
+      "topic": "effects",
+      "level": "first steps",
+      "summary": "Make soft random clouds that look the same on every graphics card.",
+      "file": "lessons/01-steady-noise.md",
+      "effects": [
+        "steady-noise"
+      ]
+    },
+    {
+      "id": "air-ripple",
+      "order": 2,
+      "title": "A heavy blow bends the air",
+      "topic": "effects",
+      "level": "first steps",
+      "summary": "Give a hit weight by moving the picture instead of adding light.",
+      "file": "lessons/02-air-ripple.md",
+      "effects": [
+        "air-ripple"
+      ]
+    },
+    {
+      "id": "lightning",
+      "order": 3,
+      "title": "Lightning, not vines",
+      "topic": "effects",
+      "level": "some practice",
+      "summary": "Hard corners, a thin core and a new path ten times a second.",
+      "file": "lessons/03-lightning.md",
+      "effects": [
+        "lightning"
+      ]
+    },
+    {
+      "id": "rocks",
+      "order": 4,
+      "title": "Rocks, not potatoes",
+      "topic": "blender",
+      "level": "first steps",
+      "summary": "Make rocks in Blender with a short Python script.",
+      "file": "lessons/04-rocks.md",
+      "effects": []
+    },
+    {
+      "id": "brief-for-an-ai",
+      "order": 5,
+      "title": "Tell an AI what you want to see",
+      "topic": "ai helpers",
+      "level": "first steps",
+      "summary": "Get a good first version by describing a picture and its seconds.",
+      "file": "lessons/05-brief-for-an-ai.md",
+      "effects": []
+    },
+    {
+      "id": "check-before-rigging",
+      "order": 6,
+      "title": "Check a character before you rig it",
+      "topic": "characters",
+      "level": "first steps",
+      "summary": "Ten minutes of looking that saved us days of repairs.",
+      "file": "lessons/06-check-before-rigging.md",
+      "effects": []
+    }
+  ],
+  "effects": [
+    {
+      "id": "steady-noise",
+      "title": "Steady noise",
+      "kind": "picture",
+      "summary": "Soft clouds of chance. Dust, mist, fire and cracks all start here.",
+      "lesson": "lessons/01-steady-noise.md",
+      "seconds": 4,
+      "still": 1.0,
+      "params": [
+        {
+          "name": "Scale",
+          "min": 2,
+          "max": 20,
+          "default": 6,
+          "does": "How many lumps fit into the height of the picture"
+        },
+        {
+          "name": "Layers",
+          "min": 1,
+          "max": 6,
+          "default": 5,
+          "does": "How many finer layers lie on top of the large lumps",
+          "step": 1
+        },
+        {
+          "name": "Mistake",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "step": 1,
+          "does": "Uses the sine recipe. Neighbours disagree about their shared corner, and the clouds fall apart into tiles"
+        }
+      ],
+      "origin": "Written for this repository after a fault in our game. The way of blending four corners is common knowledge (value noise).",
+      "files": {
+        "shader": "effects/steady-noise/effect.hlsl",
+        "unreal": "effects/steady-noise/unreal.txt",
+        "right": "effects/steady-noise/right.gif",
+        "mistake": "effects/steady-noise/mistake.gif"
+      }
+    },
+    {
+      "id": "air-ripple",
+      "title": "Ripple in the air",
+      "kind": "post-process",
+      "summary": "One sharp ring that bends the picture. For heavy blows only.",
+      "lesson": "lessons/02-air-ripple.md",
+      "seconds": 1.6,
+      "still": 0.16,
+      "params": [
+        {
+          "name": "Strength",
+          "min": 0,
+          "max": 5,
+          "default": 1.7,
+          "does": "How far the picture is pushed"
+        },
+        {
+          "name": "Reach",
+          "min": 0.2,
+          "max": 1.2,
+          "default": 0.75,
+          "does": "How far the ring runs, in heights of the picture"
+        },
+        {
+          "name": "Life",
+          "min": 0.2,
+          "max": 1.2,
+          "default": 0.45,
+          "does": "Seconds until it is gone"
+        },
+        {
+          "name": "Split",
+          "min": 0,
+          "max": 0.5,
+          "default": 0.16,
+          "does": "How far red and blue come apart at the crest"
+        },
+        {
+          "name": "Mistake",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "step": 1,
+          "does": "A perfect circle with strong rainbow edges: a soap bubble"
+        }
+      ],
+      "origin": "Our own shader, used in our game for heavy attacks. Shortened for this repository.",
+      "day": 1,
+      "files": {
+        "shader": "effects/air-ripple/effect.hlsl",
+        "unreal": "effects/air-ripple/unreal.txt",
+        "right": "effects/air-ripple/right.gif",
+        "mistake": "effects/air-ripple/mistake.gif"
+      }
+    },
+    {
+      "id": "lightning",
+      "title": "Lightning",
+      "kind": "translucent",
+      "summary": "A feeler seeks its way, the bolt is there at once, strikes again and falls to pieces.",
+      "lesson": "lessons/03-lightning.md",
+      "seconds": 2.4,
+      "still": 0.57,
+      "params": [
+        {
+          "name": "Thick",
+          "min": 0.5,
+          "max": 4,
+          "default": 1,
+          "does": "How thick the white core is"
+        },
+        {
+          "name": "Glow",
+          "min": 0.3,
+          "max": 3,
+          "default": 1,
+          "does": "How far the light reaches to both sides"
+        },
+        {
+          "name": "Branches",
+          "min": 0,
+          "max": 10,
+          "default": 7,
+          "does": "How many side branches it has",
+          "step": 1
+        },
+        {
+          "name": "Hue",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "does": "0 blue, 1 gold"
+        },
+        {
+          "name": "Mistake",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "step": 1,
+          "does": "Smooth bends that sway and stay: a glowing vine"
+        }
+      ],
+      "origin": "Written for this repository. It uses what we learned from the lightning in our game, where the bolt is built from strips instead of one shader.",
+      "files": {
+        "shader": "effects/lightning/effect.hlsl",
+        "unreal": "effects/lightning/unreal.txt",
+        "right": "effects/lightning/right.gif",
+        "mistake": "effects/lightning/mistake.gif"
+      }
+    }
+  ]
+}
